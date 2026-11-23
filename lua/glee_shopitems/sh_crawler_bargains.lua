@@ -67,7 +67,7 @@ if scripted_ents.GetStored( "evil_fungus" ) then
                 self.aliveSince = CurTime()
                 self:SetHeld( 1 )
 
-                self:Hook( "glee_true_PlayerSpawn", function( spawned )
+                self:Hook( "glee_EarnedPlayerSpawn", function( spawned )
                     if spawned ~= owner then return end
                     self.aliveSince = CurTime()
 
