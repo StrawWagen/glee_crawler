@@ -28,7 +28,7 @@ if SERVER then
 
         resourcesAdded = { "3821991353" },
 
-        startWeapons = { "weapon_glee_crapvidcam" },
+        startWeapons = { "glee_weapon_crapvidcam" },
 
         spawns = {
             {
