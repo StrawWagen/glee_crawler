@@ -38,7 +38,6 @@ if SERVER then
                 class = "evil_crawler",
                 spawnType = "hunter",
                 scaryAsATerminator = true,
-                countClass = "evil_crawler",
                 maxCount = 1,  -- this one does not check :Health
                 difficultyCost = { 10 },
             },
@@ -48,7 +47,6 @@ if SERVER then
                 class = "evil_crawler",
                 spawnType = "hunter",
                 scaryAsATerminator = true,
-                countClass = "evil_crawler",
                 maxCount = 6,  -- this one does not check :Health
                 difficultyCost = { 75, 150 },
             },
@@ -62,7 +60,6 @@ if SERVER then
             class = "evil_fungus",
             spawnType = "hunter",
             scaryAsATerminator = true,
-            countClass = "evil_fungus",
             maxCount = 2,
             difficultyCost = { 50 },
             difficultyNeeded = { 50, 500 }, -- rerolled each round, early in some, late in others
