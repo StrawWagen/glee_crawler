@@ -57,7 +57,7 @@ function ENT:Hatch()
     -- the fungus only grows along world brushes
     local tr = util.TraceLine( { start = pos, endpos = pos - Vector( 0, 0, 512 ), mask = MASK_SOLID_BRUSHONLY } )
     if tr.HitWorld and not tr.HitSky and not tr.StartSolid then
-        EvilFungus.Plant( tr.HitPos, tr.HitNormal, nil, nil, self:GetCreator() )
+        EvilFungus.Plant( tr.HitPos, tr.HitNormal, { creator = self:GetCreator() } )
 
     end
 

@@ -49,7 +49,7 @@ if scripted_ents.GetStored( "evil_fungus" ) then
                 end
 
                 function self:Plant( pos, normal )
-                    EvilFungus.Plant( pos, normal, nil, nil, owner )
+                    EvilFungus.Plant( pos, normal, { creator = owner } )
                     sound.Play( "npc/barnacle/barnacle_crunch2.wav", pos, 75, math.random( 70, 80 ) )
                     sound.Play( "physics/flesh/flesh_squishy_impact_hard4.wav", pos, 75, math.random( 60, 70 ) )
 
@@ -100,7 +100,7 @@ if scripted_ents.GetStored( "evil_fungus" ) then
     items["fungalhost"] = {
         name = "Fungal Host.",
         desc = "Something takes root inside you.\nIt wants out." .. GAMEMODE.glee_BargainDescrip,
-        shCost = -200,
+        shCost = -400,
         markup = 0.25,
         cooldown = math.huge,
         tags = { "MUTATIONS", "Debuff", "Bargain", "RareBargain" },
@@ -111,6 +111,7 @@ if scripted_ents.GetStored( "evil_fungus" ) then
         weight = -90,
         shPurchaseCheck = { shopHelpers.aliveCheck, },
         svOnPurchaseFunc = function( ply )
+            GAMEMODE:AddItemGuilt( ply, 1, "You're spreading it.\nYour guilt grows..." )
             ply:GiveStatusEffect( "fungal_host" )
 
         end,
