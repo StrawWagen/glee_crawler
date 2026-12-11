@@ -6,7 +6,7 @@ local items = {}
 if scripted_ents.GetStored( "evil_crawler" ) then
     local eggWeapon = "glee_backpackable_weirdegg"
 
-    -- see glee_weird_egg, it hatches on a timer whether it's carried or not
+    -- see glee_weird_egg, it hatches on a timer whether it's carried or not, but waits while the crawler cap is full
     items["weirdegg"] = {
         name = "Weird Egg.",
         desc = "A big, warm egg.\nSomething inside is moving.\nIt's probably harmless..." .. GAMEMODE.glee_BargainDescrip,

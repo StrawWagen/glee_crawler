@@ -59,12 +59,19 @@ end
 
 if not CLIENT then return end
 
--- the base copies the carried entity's model and skin, not the material the egg sets on it
+-- the base copies the carried entity's model and skin, but the egg's shell is drawn over its model, not set on it
+local function shellOf( wep )
+    local egg = wep:GetCarriedEnt()
+    if not IsValid( egg ) or not egg.EggShell then return "" end
+    return "!" .. egg:EggShell():GetName()
+
+end
+
 function SWEP:EnsureHeldModel( vm )
     local held = BaseClass.EnsureHeldModel( self, vm )
     if not held then return end
 
-    held:SetMaterial( self:GetCarriedEnt():GetMaterial() )
+    held:SetMaterial( shellOf( self ) )
 
     return held
 
@@ -76,6 +83,6 @@ function SWEP:UpdatePlacementGhost()
     local ghost = self.glee_PlacementGhost
     if not IsValid( ghost ) then return end
 
-    ghost:SetMaterial( self:GetCarriedEnt():GetMaterial() )
+    ghost:SetMaterial( shellOf( self ) )
 
 end
